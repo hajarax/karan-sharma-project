@@ -14,7 +14,7 @@ library(dplyr)
 kmodel <- ' factor1 =~ ac + ae + ai + aj + al + an + ao + ap + ar + ay
             factor2 =~ bb + bc + bd 
             factor3 =~ bg + bf '
-fit <- cfa(model = kmodel, data = sexuality.MI.900)
+fit <- cfa(model = kmodel, data = karansharma)
 summary(fit, standardized=T)
 semPaths(fit, "std")
 fitmeasures(fit, c("tli","cfi","srmr","rmsea" ))
@@ -42,11 +42,11 @@ plot(results.rsm, type = 'trace', which.items = c(3,5,9,10,12,14,15,16,18,25,28,
 #measurement invariance
 
 #Configural inv
-configural <- cfa(kmodel, data = sexuality.MI.900, group = "Sexuality", check.gradient = F)
+configural <- cfa(kmodel, data = karansharma, group = "Sexuality", check.gradient = F)
 summary(configural, fit.measures = T)
 
 #weak/metric invariance
-weak.invariance <- cfa(kmodel, data = sexuality.MI.900, group = "Sexuality", group.equal = "loadings")
+weak.invariance <- cfa(kmodel, data = karansharma, group = "Sexuality", group.equal = "loadings")
 summary(weak.invariance, fit.measures=TRUE)
 anova(weak.invariance, configural)
 fit.stats <-rbind(fitmeasures(configural, fit.measures = c("chisq", "df", "rmsea", "srmr", "tli", "cfi", "aic")),
@@ -55,14 +55,14 @@ rownames(fit.stats) <- c("configural", "weak.invariance")
 fit.stats
 
 #strong invariance
-strong.invariance <- cfa(kmodel, data = sexuality.MI.900, group = "Sexuality", group.equal = c( "loadings", "intercepts"))
+strong.invariance <- cfa(kmodel, data = karansharma, group = "Sexuality", group.equal = c( "loadings", "intercepts"))
 summary(strong.invariance, fit.measures=TRUE)
 anova(strong.invariance, weak.invariance)
 lavTestScore(strong.invariance)
 parTable(strong.invariance)
 
 #freeing partials strong inv
-strong.invariance.x13 <- cfa(kmodel, data = sexuality.MI.900, group = "Sexuality", group.equal =c( "loadings", "intercepts"), group.partial=c("x37 ~ 91"))
+strong.invariance.x13 <- cfa(kmodel, data = karansharma, group = "Sexuality", group.equal =c( "loadings", "intercepts"), group.partial=c("x37 ~ 91"))
 lavTestScore(strong.invariance.x13)
 
 #freeing level 1 & 2
