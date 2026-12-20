@@ -1,4 +1,4 @@
-# heteronormative-regimes-of-sexual-morality
+# psychometric scale for heteronormative sexual morality
 
 library(lavaan)
 library(ggplot2)
